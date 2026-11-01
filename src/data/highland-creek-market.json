@@ -40,9 +40,9 @@
   "countyComps": {
     "schemaVersion": 1,
     "metadata": {
-      "asOf": "2026-10-21",
-      "windowStart": "2026-04-21",
-      "sourceCheckedAt": "2026-10-28T00:10:34.307991+00:00",
+      "asOf": "2026-10-27",
+      "windowStart": "2026-04-27",
+      "sourceCheckedAt": "2026-11-01T18:18:05.455514+00:00",
       "sources": [
         "https://gis.mecknc.gov/data-center",
         "https://meckgis.mecklenburgcountync.gov/server/rest/services/TaxParcelSales/MapServer/0",
@@ -6590,30 +6590,6 @@
         "salePrice": 515000.0,
         "transactionId": "1238916",
         "recordUrl": "https://meckgis.mecklenburgcountync.gov/server/rest/services/TaxParcelSales/MapServer/0/query?f=pjson&where=transferid%3D1238916+AND+parcelid%3D%2702975851%27&outFields=parcelid%2Csaleprice%2Csaledate%2Csalesvalidity%2Cnaldesc&returnGeometry=false",
-        "propertySourceUrl": "https://meckgis.mecklenburgcountync.gov/server/rest/services/TaxParcel_camadata/MapServer/0",
-        "withinHighlandCreek": true,
-        "countySaleFlag": ""
-      },
-      {
-        "parcelId": "02944454",
-        "county": "Mecklenburg",
-        "address": "6421 SKYLINE DR",
-        "city": "CHARLOTTE",
-        "state": "NC",
-        "latitude": 35.38052647,
-        "longitude": -80.76676786,
-        "propertyType": "single-family",
-        "yearBuilt": 1994,
-        "heatedSqFt": 1989.0,
-        "bedrooms": 4,
-        "fullBaths": 3,
-        "halfBaths": 1,
-        "lotAcres": 0.27537454,
-        "sourceUrl": "https://meckgis.mecklenburgcountync.gov/server/rest/services/TaxParcelSales/MapServer/0",
-        "saleDate": "2026-04-22",
-        "salePrice": 495000.0,
-        "transactionId": "1238429",
-        "recordUrl": "https://meckgis.mecklenburgcountync.gov/server/rest/services/TaxParcelSales/MapServer/0/query?f=pjson&where=transferid%3D1238429+AND+parcelid%3D%2702944454%27&outFields=parcelid%2Csaleprice%2Csaledate%2Csalesvalidity%2Cnaldesc&returnGeometry=false",
         "propertySourceUrl": "https://meckgis.mecklenburgcountync.gov/server/rest/services/TaxParcel_camadata/MapServer/0",
         "withinHighlandCreek": true,
         "countySaleFlag": ""
