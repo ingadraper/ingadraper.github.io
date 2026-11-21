@@ -85,7 +85,7 @@ const schemas = [
                 if (values.address.length < 5) input('address').setCustomValidity('Please enter at least 5 characters.');
                 if (!form.reportValidity()) return;
                 if (values.website) {
-                    status.textContent = 'Something went wrong. Please email Inga using the address below.';
+                    status.textContent = 'Something went wrong. Please use the Email Inga link in the site footer.';
                     return;
                 }
                 if (!values.message) delete values.message;
@@ -99,7 +99,7 @@ const schemas = [
                     });
                     const result = await response.json();
                     if (response.status === 200 && result?.ok === true && typeof result.requestId === 'string' && result.requestId.trim() && result.mode === 'dry-run') {
-                        status.textContent = 'The online form is not available. Please email Inga using the address below.';
+                        status.textContent = 'The online form is not available. Please use the Email Inga link in the site footer.';
                     } else if (response.status === 200 && result?.ok === true && typeof result.requestId === 'string' && result.requestId.trim()) {
                         form.reset();
                         status.textContent = 'Thank you. Your Home Review request has been sent.';
@@ -110,10 +110,10 @@ const schemas = [
                         status.textContent = 'Please check the highlighted fields.';
                         form.reportValidity();
                     } else {
-                        status.textContent = 'Something went wrong. Please email Inga using the address below.';
+                        status.textContent = 'Something went wrong. Please use the Email Inga link in the site footer.';
                     }
                 } catch {
-                    status.textContent = 'Something went wrong. Please email Inga using the address below.';
+                    status.textContent = 'Something went wrong. Please use the Email Inga link in the site footer.';
                 } finally {
                     button.disabled = false;
                 }

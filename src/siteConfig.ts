@@ -27,7 +27,6 @@ export const siteConfig = {
             nc: '351209',
             sc: '147132',
         },
-        licenseLine: 'NC License #351209 | SC License #147132',
         equalHousingLogo: {
             black: '/images/brand/equal-housing-black-128.webp',
             white: '/images/brand/equal-housing-white.png',

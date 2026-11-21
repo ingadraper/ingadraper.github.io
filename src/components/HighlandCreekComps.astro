@@ -4,16 +4,12 @@ import { siteConfig } from '../siteConfig';
 
 const county = market.countyComps;
 const rules = market.comparisonCriteria;
-const emailBody = ['Hi Inga, I would like a complimentary Highland Creek Home Review.', '',
-    'Property address (optional):', 'Updates or maintenance questions:', 'What I would like to understand:', '',
-    'Please include recent comparable sales, a likely price range and practical prep considerations.'].join('\r\n');
-const homeValueHref = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent('Highland Creek Home Review')}&body=${encodeURIComponent(emailBody)}`;
 // Only audited public property data is serialized. Escaping prevents HTML script termination.
 const publicData = JSON.stringify({ county, criteria: rules }).replace(/</g, '\\u003c');
 
 ---
 
-<section id="check-comps" class="hc-comps" aria-labelledby="comps-heading" data-email={siteConfig.contact.email} data-review-href={homeValueHref}>
+<section id="check-comps" class="hc-comps" aria-labelledby="comps-heading">
     <div class="hc-opening">
         <p class="eyebrow">Explore the sales</p>
         <h2 id="comps-heading">Find comparable sales</h2>
@@ -61,15 +57,6 @@ const publicData = JSON.stringify({ county, criteria: rules }).replace(/</g, '\\
                 </div>
             </div>
             <slot name="review-form" />
-            <div id="hc-review-contact" class="hc-review-contact">
-            <h4>Request your complimentary Home Review</h4>
-            <label for="hc-question">What would you like to understand? <span class="hc-small">(optional)</span></label>
-            <textarea id="hc-question" rows="2" maxlength="1000" autocomplete="off"></textarea>
-            <p id="hc-draft-help" class="hc-small">Opens your email app with your selected address and question, if provided. Your address is optional. Nothing is sent until you send the email.</p>
-            <a id="hc-draft" class="hc-button" href={homeValueHref} aria-describedby="hc-draft-help">Open my Home Review email draft</a>
-            <p class="hc-small">Or contact Inga: <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a> · <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phone}</a></p>
-            <p class="hc-small">This email option does not sign you up for a newsletter or text messages. <a href="/privacy/">Privacy details</a></p>
-            </div>
         </section>
     <script id="hc-public-data" type="application/json" set:html={publicData} />
 </section>
@@ -236,19 +223,6 @@ const publicData = JSON.stringify({ county, criteria: rules }).replace(/</g, '\\
         results.hidden = true;
         cards.replaceChildren();
         get('hc-subject').replaceChildren();
-        updateDraft();
-    }
-    function updateDraft() {
-        if (!selected) {
-            const draft = new URL(root.dataset.reviewHref);
-            draft.searchParams.set('body',draft.searchParams.get('body').replace('What I would like to understand:',`What I would like to understand: ${get('hc-question').value.trim()}`));
-            get('hc-draft').href = draft.href;
-            return;
-        }
-        const body = ['Hi Inga, I would like a complimentary Highland Creek Home Review.','',
-            `Property address: ${selected.address}`,`What I would like to understand: ${get('hc-question').value.trim()}`,'',
-            'Please include recent comparable sales, a likely price range and practical prep considerations.'].join('\r\n');
-        get('hc-draft').href = `mailto:${root.dataset.email}?subject=${encodeURIComponent('Highland Creek Home Review')}&body=${encodeURIComponent(body)}`;
     }
     function sourceLink(home, label) {
         const url = safeUrl(home.recordUrl) || safeUrl(home.sourceUrl);
@@ -290,7 +264,6 @@ const publicData = JSON.stringify({ county, criteria: rules }).replace(/</g, '\\
             item.append(article); cards.append(item);
         });
         results.hidden = false;
-        updateDraft();
         if (focus) get('hc-results-heading').focus({preventScroll:true});
     }
     function updateWindow() {
@@ -352,7 +325,6 @@ const publicData = JSON.stringify({ county, criteria: rules }).replace(/</g, '\\
         status.textContent = 'No unique exact address match. Choose a listed address; we never guess a different home. You can also request a Home Review below.';
         input.focus();
     });
-    get('hc-question').addEventListener('input',updateDraft);
     function refreshDate() {
         if (easternDate() !== today) { updateWindow(); renderResults(); }
     }
@@ -387,8 +359,8 @@ const publicData = JSON.stringify({ county, criteria: rules }).replace(/</g, '\\
     .hc-input-wrap { position: relative; flex: 1; min-width: 0; }
     .hc-comps input, .hc-comps textarea { width: 100%; border: 1px solid #7a2e48; background: #fffdf8; color: #2c2c2c; padding: .7rem; border-radius: 4px; min-height: 48px; font-size: 1rem; }
     .hc-comps textarea { resize: vertical; }
-    .hc-comps button, .hc-comps .hc-button { background: #7a2e48; color: #fffdf8; padding: .75rem 1rem; border-radius: 4px; min-height: 48px; text-align: center; text-decoration: none; line-height: 1.5; }
-    .hc-comps button:hover, .hc-comps .hc-button:hover { background: #2c2c2c; }
+    .hc-comps button { background: #7a2e48; color: #fffdf8; padding: .75rem 1rem; border-radius: 4px; min-height: 48px; text-align: center; text-decoration: none; line-height: 1.5; }
+    .hc-comps button:hover { background: #2c2c2c; }
     #hc-options { position: absolute; inset: 100% 0 auto; margin: 4px 0 0; z-index: 2; background: #fffdf8; border: 1px solid #7a2e48; border-radius: 4px; max-height: 260px; overflow-y: auto; box-shadow: 0 8px 20px #2c2c2c20; }
     #hc-options li { padding: .65rem .75rem; min-height: 44px; cursor: pointer; overflow-wrap: anywhere; }
     #hc-options li[aria-selected='true'], #hc-options li:hover { background: #f0ddd8; color: #2c2c2c; }
@@ -400,8 +372,6 @@ const publicData = JSON.stringify({ county, criteria: rules }).replace(/</g, '\\
     .hc-review-intro { display: grid; gap: 1.25rem; align-items: center; }
     .hc-review-intro img { width: 112px; height: 128px; object-fit: cover; object-position: top; border-radius: 6px; }
     .hc-review-intro h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); max-width: 28ch; }
-    .hc-review-contact { margin-top: 1.5rem; border-top: 1px solid #cbb9b4; padding-top: 1.25rem; }
-    .hc-review-contact h4 { font-family: 'Jost', sans-serif; font-size: 1.1rem; font-weight: 500; line-height: 1.5; }
     .hc-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1rem; list-style: none; padding: 0; }
     .hc-cards { counter-reset: sale; }
     .hc-cards li { min-width: 0; border: 1px solid #cbb9b4; border-radius: 6px; padding: 1.25rem; background: #fffdf8; box-shadow: 0 6px 18px #3b303008; counter-increment: sale; }
@@ -414,7 +384,7 @@ const publicData = JSON.stringify({ county, criteria: rules }).replace(/</g, '\\
 
     .hc-comps :is(p,h3,h4,a,dd) { overflow-wrap: anywhere; }
     @media (min-width: 640px) { .hc-comps { padding: 1.5rem; } }
-    @media (min-width: 800px) { .hc-next { padding: 2rem; } .hc-review-intro { grid-template-columns: 220px minmax(0,1fr); gap: 2rem; } .hc-review-intro img { width: 220px; height: 250px; } .hc-review-contact { margin-left: 252px; } }
+    @media (min-width: 800px) { .hc-next { padding: 2rem; } .hc-review-intro { grid-template-columns: 220px minmax(0,1fr); gap: 2rem; } .hc-review-intro img { width: 220px; height: 250px; } }
     @media (max-width: 639px) { .hc-search-row { flex-direction: column; } .hc-input-wrap, .hc-search-row button { width: 100%; } #hc-options { position: static; } .hc-cards { grid-template-columns: minmax(0,1fr); } }
     @media (prefers-reduced-motion: reduce) { .hc-comps { scroll-behavior: auto; } }
 </style>
