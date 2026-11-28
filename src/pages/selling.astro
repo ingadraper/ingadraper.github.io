@@ -18,7 +18,7 @@ import { siteConfig } from '../siteConfig';
 const path = '/selling/';
 const title = 'Selling a Home in Charlotte | Inga Draper';
 const description =
-    'Plain-English help preparing, pricing, marketing, and comparing offers when selling a home in Charlotte or the Lake Norman area.';
+    'Get help preparing, pricing, and marketing your home and comparing offers in Charlotte or the Lake Norman area.';
 
 const processSteps = [
     {
@@ -82,7 +82,7 @@ const faqs = [
     {
         question: 'How does Inga help me sell a home in Charlotte?',
         answer:
-            'Inga helps you decide what to prepare, understand the market evidence behind pricing options, present the home to buyers, manage showing feedback, and compare offers beyond price. She explains the choices in plain English, keeps your priorities visible, and brings legal or tax questions to the right professional.',
+            'Inga helps you decide what to prepare, understand the market evidence behind pricing options, present the home to buyers, manage showing feedback, and compare offers beyond price. She keeps your priorities in view as you weigh your options and refers legal or tax questions to the right professional.',
     },
     {
         question: 'What should I do before listing my home?',
@@ -354,7 +354,7 @@ const schemas = [
                                 <span>{faq.question}</span>
                                 <span class="mt-0.5 text-2xl font-light text-dusty transition group-open:rotate-45" aria-hidden="true">+</span>
                             </summary>
-                            <p class="max-w-3xl pt-4 text-base leading-7 text-smoke">{faq.answer.replace('in plain English', 'clearly')}</p>
+                            <p class="max-w-3xl pt-4 text-base leading-7 text-smoke">{faq.answer}</p>
                         </details>
                     ))}
                 </div>

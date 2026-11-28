@@ -165,7 +165,7 @@ const baseAnswerPages: AnswerPage[] = [
         question: 'What does a first-time buyer need to know in Charlotte?',
         title: 'First-Time Home Buyer Guide for the Charlotte Area',
         metaDescription:
-            'A plain-English guide to North Carolina due diligence fees, earnest money, offer deadlines, and the full monthly cost of a home.',
+            'A guide to North Carolina due diligence fees, earnest money, offer deadlines, and the full monthly cost of a home.',
         answer:
             'Before you make an offer, understand the due diligence fee. This is money paid directly to the seller for the right to cancel during an agreed period. It usually comes back to you as a credit if you close, but you generally lose it if you cancel. Treat it as money at risk.',
         category: 'Buying',

@@ -10,7 +10,7 @@ export const researchedAnswerPages: AnswerPage[] = [
         question: 'How does the due diligence fee work in North Carolina?',
         title: 'North Carolina Due Diligence Fee: What Buyers Need to Know',
         metaDescription:
-            'A plain-English explanation of North Carolina’s due diligence fee, when buyers get credit for it, when they can lose it, and why the deadline matters.',
+            'How North Carolina’s due diligence fee works, when buyers get credit for it, when they can lose it, and why the deadline matters.',
         answer:
             'In North Carolina, the due diligence fee is an optional amount negotiated with the seller. It pays for your right to cancel during an agreed period. The fee is usually credited back if you close and lost if you cancel. A failed loan or an appraisal that comes in low does not automatically protect the money.',
         category: 'Buying',

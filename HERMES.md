@@ -37,6 +37,8 @@ Edit site source, content, components, pages, styles, client-side scripts, tests
 - Preserve testimonial text verbatim, existing link destinations and the ungated comparable-sales lookup unless the task says otherwise. Do not weaken validators to pass; report conflicts.
 
 ## Verification
+Avoid “plain English” and “plain-English” in public website copy, including metadata and structured data. Explain the decision directly instead of describing the writing style.
+
 Run the real build and applicable validation (npm run build, npm run validate:aeo, existing tests) and responsive checks for visible changes. For a published change, verify the remote commit, the Pages deployment for that SHA, and the live page. Report commit hash, changed paths, test output and live read-back as evidence. If blocked, name the blocker once and stop; cap retries at 2.
 
 ## Reply format
