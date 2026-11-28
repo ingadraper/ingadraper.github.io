@@ -13,7 +13,7 @@ interface Props {
 
 const { title, description, path = '/', schemas = [] } = Astro.props;
 const canonical = new URL(path, 'https://ingadraper.com').href;
-const socialImage = new URL('/images/social/inga-draper-charlotte-og.jpg', canonical).href;
+const socialImage = new URL('/images/social/inga-draper-charlotte-share.jpg', canonical).href;
 const socialType = schemas.some(
     (schema) => typeof schema === 'object' && schema !== null && '@type' in schema && schema['@type'] === 'Article',
 ) ? 'article' : 'website';
