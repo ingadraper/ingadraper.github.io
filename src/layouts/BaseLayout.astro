@@ -127,5 +127,22 @@ const footerLineThree = `© 2026 ${agent.name} | ${brand.brokerageName}. Equal H
                 async
             ></script>
         ) : null}
+        <script is:inline>
+            (() => {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+                    const found = {};
+                    for (const k of keys) {
+                        const v = params.get(k);
+                        if (v) found[k] = v.slice(0, 120);
+                    }
+                    if (Object.keys(found).length > 0) {
+                        found.landing_page = window.location.pathname;
+                        window.sessionStorage.setItem('inga_utm', JSON.stringify(found));
+                    }
+                } catch {}
+            })();
+        </script>
     </body>
 </html>
